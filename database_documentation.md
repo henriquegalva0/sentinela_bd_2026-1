@@ -12,7 +12,7 @@ O projeto adota uma arquitetura de banco de dados dual, dividida entre:
 
 ```mermaid
 graph TD
-    subgraph Cliente Local (SQLite)
+    subgraph Local [Cliente Local SQLite]
         A[local_editais] --- B[local_arp_sessions]
         B --- C[local_arp_proposals]
         B --- D[local_arp_items]
@@ -20,7 +20,7 @@ graph TD
         F[local_audit_log]
     end
 
-    subgraph Nuvem Cloud (PostgreSQL)
+    subgraph Nuvem [Nuvem Cloud PostgreSQL]
         U[users] --- DO[documents]
         DO --- CH[chunks]
         U --- S[sessions]
@@ -29,7 +29,7 @@ graph TD
         TP --- TI[tender_items]
     end
 
-    Cliente Local (SQLite) <.==> |Sincronizador / API Ponte| Nuvem Cloud (PostgreSQL)
+    Local <==> |Sincronizador / API Ponte| Nuvem
 ```
 
 ---
